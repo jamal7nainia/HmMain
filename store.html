@@ -1017,13 +1017,16 @@
                 const totalPoints = pkg.points + (pkg.bonus || 0);
                 const totalPointsFormatted = totalPoints.toLocaleString('en-US');
 
+                const safePkgId = escapeHtml(pkg.id);
+                const safeTier = escapeHtml(pkg.tier);
+                const safeDesc = escapeHtml(pkg.description || '');
                 const perksHtml = (pkg.bonus && pkg.bonus > 0)
                     ? `<div class="package-perks has-bonus">
                          <svg class="icon" viewBox="0 0 24 24" style="width: 14px; height: 14px;"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                         <span>${pkg.description || `تشمل ${pkg.bonus} نقطة إضافية هدية`}</span>
+                         <span>${safeDesc || `تشمل ${Number(pkg.bonus)} نقطة إضافية هدية`}</span>
                        </div>`
                     : `<div class="package-perks">
-                         <span>${pkg.description || 'مثالية لتجربة القراءة والتصفح'}</span>
+                         <span>${safeDesc || 'مثالية لتجربة القراءة والتصفح'}</span>
                        </div>`;
 
                 const btnClass = pkg.featured ? 'btn-primary' : 'btn-secondary';
@@ -1031,9 +1034,9 @@
                 const cardClass = pkg.featured ? 'product-card featured' : 'product-card';
 
                 return `
-                    <div class="${cardClass}" onclick="selectPackageById('${pkg.id}')">
+                    <div class="${cardClass}" onclick="selectPackageById('${safePkgId}')">
                         <div class="product-top">
-                            <div class="package-tier">${pkg.tier}</div>
+                            <div class="package-tier">${safeTier}</div>
                             <div class="points-wrapper">
                                 <span class="points-number">${totalPointsFormatted}</span>
                                 <span class="points-unit">نقطة</span>
@@ -1062,40 +1065,62 @@
             `;
         }
 
+        function escapeHtml(str) {
+            return String(str || '').replace(/[&<>"']/g, function(ch) {
+                return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[ch];
+            });
+        }
+
         function formatAvatarSrc(raw) {
             if (!raw || typeof raw !== 'string') return '';
             const trimmed = raw.trim();
             if (!trimmed) return '';
-            if (trimmed.startsWith('http://') || trimmed.startsWith('https://') || trimmed.startsWith('data:image/')) {
+            if (trimmed.startsWith('https://') || trimmed.startsWith('http://')) {
                 return trimmed;
             }
-            const clean = trimmed.includes(',') ? trimmed.split(',')[1] : trimmed;
-            return `data:image/jpeg;base64,${clean}`;
+            if (/^data:image\/(png|jpeg|jpg|webp|gif);base64,[A-Za-z0-9+/=]+$/i.test(trimmed)) {
+                return trimmed;
+            }
+            const clean = (trimmed.includes(',') ? trimmed.split(',')[1] : trimmed).replace(/\s+/g, '');
+            if (/^[A-Za-z0-9+/=]+$/.test(clean) && clean.length > 0) {
+                return `data:image/jpeg;base64,${clean}`;
+            }
+            return '';
         }
 
         function updateAvatarDisplay(avatarUrl, userName) {
             const container = document.getElementById('avatar-container');
             if (!container) return;
 
-            const badgeHtml = `
-                <div class="avatar-badge" title="حساب موثّق">
-                    <svg viewBox="0 0 24 24" style="width: 12px; height: 12px; stroke: #0B0B0D; fill: none; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round;"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                </div>
-            `;
+            container.innerHTML = '';
 
             const formattedSrc = formatAvatarSrc(avatarUrl);
-
             if (formattedSrc) {
-                container.innerHTML = `
-                    <img class="avatar-img" src="${formattedSrc}" alt="${userName || 'مستخدم'}" onerror="this.onerror=null; this.outerHTML=getDefaultAvatarSvg();">
-                    ${badgeHtml}
-                `;
+                const img = document.createElement('img');
+                img.className = 'avatar-img';
+                img.src = formattedSrc;
+                img.alt = userName || 'مستخدم';
+                img.addEventListener('error', function() {
+                    const tmp = document.createElement('div');
+                    tmp.innerHTML = getDefaultAvatarSvg().trim();
+                    if (tmp.firstElementChild) {
+                        img.replaceWith(tmp.firstElementChild);
+                    }
+                }, { once: true });
+                container.appendChild(img);
             } else {
-                container.innerHTML = `
-                    ${getDefaultAvatarSvg()}
-                    ${badgeHtml}
-                `;
+                const tmp = document.createElement('div');
+                tmp.innerHTML = getDefaultAvatarSvg().trim();
+                if (tmp.firstElementChild) {
+                    container.appendChild(tmp.firstElementChild);
+                }
             }
+
+            const badge = document.createElement('div');
+            badge.className = 'avatar-badge';
+            badge.title = 'حساب موثّق';
+            badge.innerHTML = '<svg viewBox="0 0 24 24" style="width: 12px; height: 12px; stroke: #0B0B0D; fill: none; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round;"><polyline points="20 6 9 17 4 12"></polyline></svg>';
+            container.appendChild(badge);
         }
 
         function applyUserData(id, name, avatarUrl, points) {
@@ -1278,17 +1303,25 @@
                         label: 'paypal',
                         tagline: false
                     },
-                    createOrder: function(data, actions) {
-                        return actions.order.create({
-                            purchase_units: [{
-                                description: `Hikari Manga - ${pkg.tier} (${totalPoints} Coins)`,
-                                custom_id: currentUserId || currentAuth.id,
-                                amount: {
-                                    currency_code: 'USD',
-                                    value: Number(pkg.price).toFixed(2)
-                                }
-                            }]
+                    createOrder: async function() {
+                        const res = await fetch(`${API_BASE}/api/v2/store/paypal/create-order`, {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json',
+                                'Accept': 'application/json'
+                            },
+                            body: JSON.stringify({
+                                packageId: pkg.id,
+                                id: currentAuth.id,
+                                t: currentAuth.t,
+                                token: currentAuth.token
+                            })
                         });
+                        const result = await res.json();
+                        if (!res.ok || !result || !result.success || !result.orderId) {
+                            throw new Error(result?.error || 'تعذر تجهيز طلب الدفع');
+                        }
+                        return result.orderId;
                     },
                     onApprove: async function(data, actions) {
                         showProcessingState(true, 'جاري تأكيد عملية الدفع وإضافة النقاط إلى حسابك...');
