@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تجربة ترجمة جوجل التلقائية</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f4f9;
+            color: #333;
+            max-width: 700px;
+            margin: 30px auto;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            background: #fff;
+        }
+        /* إخفاء شريط جوجل العلوي وأيقونة التلميح */
+        .goog-te-banner-frame.skiptranslate, .goog-te-gadget-icon {
+            display: none !important;
+        }
+        body {
+            top: 0px !important;
+        }
+        #goog-gt-tt, .goog-te-balloon-frame {
+            display: none !important;
+        }
+        .goog-text-highlight {
+            background: none !important;
+            box-shadow: none !important;
+        }
+
+        /* تنسيق واجهة التجربة */
+        .box {
+            border: 1px solid #ddd;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+            background-color: #fafafa;
+            line-height: 1.8;
+            font-size: 18px;
+        }
+        textarea {
+            width: 100%;
+            height: 100px;
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            font-size: 16px;
+            box-sizing: border-box;
+        }
+        button {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            font-size: 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        .note {
+            font-size: 13px;
+            color: #666;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- عنصر أداة جوجل (مخفي) -->
+    <div id="google_translate_element" style="display: none;"></div>
+
+    <!-- كلاس notranslate يمنع جوجل من ترجمة واجهة التحكم نفسها -->
+    <div class="notranslate">
+        <h2>تجربة ترجمة النصوص (EN -> AR)</h2>
+        <p>اكتب أي نص إنجليزي بالأسفل واضغط على الزر لترجمته فوريًا عبر سيرفر جوجل:</p>
+        <textarea id="inputText" placeholder="Write English text here...">The crimson rift that stretched across the sky trembled violently as the devouring power approached.</textarea>
+        <br>
+        <button onclick="updateAndTranslate()">ترجمة النص الآن</button>
+    </div>
+
+    <!-- هذا الصندوق هو الذي ستقوم جوجل بترجمته -->
+    <div id="targetContent" class="box" dir="auto">
+        The crimson rift that stretched across the sky trembled violently as the devouring power approached.
+    </div>
+
+    <div class="note notranslate">
+        * افتح أدوات المطورين (F12) ثم تبويب <b>Network</b> لمراقبة الطلب المرسل إلى <code>translateHtml</code>.
+    </div>
+
+    <script>
+        // 1. ضبط الكوكي لإجبار جوجل على الترجمة من الإنجليزية إلى العربية تلقائياً
+        function setCookie(name, value, days) {
+            var expires = "";
+            if (days) {
+                var date = new Date();
+                date.setTime(date.getTime() + (days * 24 * 60 * 60 * 1000));
+                expires = "; expires=" + date.toUTCString();
+            }
+            document.cookie = name + "=" + (value || "") + expires + "; path=/";
+        }
+        setCookie('googtrans', '/en/ar', 1);
+
+        // 2. تهيئة أداة الترجمة من جوجل
+        function googleTranslateElementInit() {
+            new google.translate.TranslateElement({
+                pageLanguage: 'en',
+                includedLanguages: 'ar',
+                autoDisplay: false
+            }, 'google_translate_element');
+        }
+
+        // 3. دالة لتحديث النص وترجمته ديناميكياً
+        function updateAndTranslate() {
+            const newText = document.getElementById('inputText').value;
+            const targetDiv = document.getElementById('targetContent');
+            
+            // تغيير النص داخل العنصر؛ سكربت جوجل يراقب تغييرات الصفحة (DOM) وسيرسله للترجمة تلقائياً
+            targetDiv.innerText = newText;
+        }
+    </script>
+
+    <!-- استدعاء سكربت جوجل الرسمي المسؤول عن الاتصال بـ translateHtml -->
+    <script src="https://google.com"></script>
+
+</body>
+</html>
