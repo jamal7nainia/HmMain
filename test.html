@@ -93,40 +93,41 @@
         * افتح أدوات المطورين (F12) ثم تبويب <b>Network</b> لمراقبة الطلب المرسل إلى <code>translateHtml</code>.
     </div>
 
-    <script>
-        // 1. ضبط الكوكي لإجبار جوجل على الترجمة من الإنجليزية إلى العربية تلقائياً
-        function setCookie(name, value, days) {
-            var expires = "";
-            if (days) {
-                var date = new Date();
-                date.setTime(date.getTime() + (days * 24 * 60 * 60 * 1000));
-                expires = "; expires=" + date.toUTCString();
+   <script>
+    // 1. ضبط الكوكي للنطاق الحالي
+    document.cookie = "googtrans=/en/ar; path=/";
+    document.cookie = "googtrans=/en/ar; domain=." + location.hostname + "; path=/";
+
+    // 2. تهيئة أداة الترجمة من جوجل
+    function googleTranslateElementInit() {
+        new google.translate.TranslateElement({
+            pageLanguage: 'en',
+            includedLanguages: 'en,ar',
+            autoDisplay: false
+        }, 'google_translate_element');
+
+        // إجبار الأداة على اختيار العربية فور جاهزيتها
+        var checkExist = setInterval(function() {
+            var selectField = document.querySelector("select.goog-te-combo");
+            if (selectField) {
+                selectField.value = 'ar';
+                selectField.dispatchEvent(new Event('change'));
+                clearInterval(checkExist);
             }
-            document.cookie = name + "=" + (value || "") + expires + "; path=/";
-        }
-        setCookie('googtrans', '/en/ar', 1);
+        }, 300);
+    }
 
-        // 2. تهيئة أداة الترجمة من جوجل
-        function googleTranslateElementInit() {
-            new google.translate.TranslateElement({
-                pageLanguage: 'en',
-                includedLanguages: 'ar',
-                autoDisplay: false
-            }, 'google_translate_element');
-        }
+    // 3. تحديث النص وترجمته ديناميكياً
+    function updateAndTranslate() {
+        const newText = document.getElementById('inputText').value;
+        const targetDiv = document.getElementById('targetContent');
+        targetDiv.innerText = newText;
+    }
+</script>
 
-        // 3. دالة لتحديث النص وترجمته ديناميكياً
-        function updateAndTranslate() {
-            const newText = document.getElementById('inputText').value;
-            const targetDiv = document.getElementById('targetContent');
-            
-            // تغيير النص داخل العنصر؛ سكربت جوجل يراقب تغييرات الصفحة (DOM) وسيرسله للترجمة تلقائياً
-            targetDiv.innerText = newText;
-        }
-    </script>
+<!-- الرابط الصحيح لسكربت ترجمة جوجل -->
+<script src="https://google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
 
-    <!-- استدعاء سكربت جوجل الرسمي المسؤول عن الاتصال بـ translateHtml -->
-    <script src="https://google.com"></script>
 
 </body>
 </html>
