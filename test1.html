@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تجربة ترجمة Yandex التلقائية (EN -> AR)</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f4f9;
+            color: #333;
+            max-width: 750px;
+            margin: 30px auto;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            background: #fff;
+        }
+        /* إخفاء شريط أو أيقونة Yandex إن ظهرت */
+        #ytWidget {
+            display: none !important;
+        }
+        textarea {
+            width: 100%;
+            height: 110px;
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            font-size: 16px;
+            box-sizing: border-box;
+            line-height: 1.5;
+        }
+        button {
+            background-color: #fc3f1d; /* لون ياندكس المميز */
+            color: white;
+            border: none;
+            padding: 10px 22px;
+            font-size: 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+        button:hover {
+            background-color: #d93214;
+        }
+        .box {
+            border: 1px solid #ddd;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+            background-color: #fafafa;
+            line-height: 1.8;
+            font-size: 18px;
+            min-height: 80px;
+        }
+        .note {
+            font-size: 13px;
+            color: #666;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- حاوية أداة ياندكس (مخفية) -->
+    <div id="ytWidget"></div>
+
+    <!-- كلاس notranslate يمنع ياندكس من ترجمة واجهة التحكم -->
+    <div class="notranslate">
+        <h2>تجربة ترجمة Yandex للمواقع (EN -> AR)</h2>
+        <p>اكتب نصًا إنجليزيًا بالأسفل واضغط على الزر لترجمته عبر محرك ياندكس:</p>
+        <textarea id="inputText">Darkness spread out, surging like a tide towards the rifts in the Calamity Space.</textarea>
+        <br>
+        <button onclick="updateAndTranslate()">ترجمة عبر Yandex</button>
+    </div>
+
+    <!-- الصندوق المستهدف بالترجمة -->
+    <div id="targetContent" class="box" dir="auto">
+        Darkness spread out, surging like a tide towards the rifts in the Calamity Space.
+    </div>
+
+    <div class="note notranslate">
+        * افتح أدوات المطورين (F12) ثم تبويب <b>Network</b> لمراقبة طلبات <code>translate.yandex.net</code>.
+    </div>
+
+    <script>
+        // 1. ضبط التخزين المحلي (LocalStorage) لإجبار أداة ياندكس على الترجمة للعربية تلقائياً
+        try {
+            localStorage.setItem('yt-widget', JSON.stringify({
+                "lang": "ar",
+                "active": true
+            }));
+        } catch (e) {
+            console.warn("LocalStorage error:", e);
+        }
+
+        // 2. دالة تحديث النص؛ ياندكس يراقب تغييرات الصفحة (DOM) ويترجم النص الجديد تلقائياً
+        function updateAndTranslate() {
+            const newText = document.getElementById('inputText').value.trim();
+            if (!newText) return;
+            
+            const targetDiv = document.getElementById('targetContent');
+            targetDiv.innerText = newText;
+        }
+
+        // 3. تحميل سكربت ياندكس ديناميكياً لتجنب أي اقتطاع للرابط
+        const yScript = document.createElement('script');
+        yScript.src = 'https://yandex.net' + '/website-widget/v1/widget.js?widgetId=ytWidget&pageLang=en&widgetTheme=light&autoMode=true';
+        yScript.async = true;
+        document.body.appendChild(yScript);
+    </script>
+
+</body>
+</html>
