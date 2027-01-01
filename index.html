@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Hikari Manga — تحميل تطبيق قراءة المانهوا والمانغا مترجمة للعربية APK</title>
+  <title>Hikari Manga — تحميل تطبيق قراءة المانهوا والمانغا والروايات مترجمة للعربية APK</title>
   <meta name="description" content="تحميل تطبيق Hikari Manga (هيكاري مانجا) APK أحدث إصدار للاندرويد. أفضل تطبيق لقراءة المانهوا والمانغا الكورية واليابانية مترجمة للعربية مجاناً مع خاصية الترجمة التلقائية والقراءة بدون إنترنت.">
   <meta name="keywords" content="تحميل تطبيق Hikari Manga, تحميل تطبيق هيكاري مانجا, Hikari Manga APK, تحميل تطبيق مانجا مترجمة, تطبيق مانهوا مترجمة, قراءة المانغا بدون انترنت, تطبيق مانجا عربي للاندرويد, مانهوا كورية مترجمة, افضل تطبيق مانهوا, ترجمة مانجا تلقائية, تحميل hikari manga android, مانغا عربية">
   <meta name="author" content="Hikari Manga">
@@ -17,7 +17,7 @@
   
   <link rel="canonical" href="https://hikarimanga.me/">
   <link rel="alternate" hreflang="ar" href="https://hikarimanga.me/">
-  <link rel="icon" type="image/png" href="app.png">
+  <link rel="icon" type="image/png" href=hikarimanga_icon_app.jpg>
 
   <!-- Open Graph -->
   <meta property="og:type" content="website">
@@ -178,6 +178,490 @@
     html.ads-disabled .ad-sticky-mobile {
       display: none !important;
     }
+
+    /* ============ HERO PERFORMANCE & SEAMLESS LOOP ============ */
+    .hero {
+      --poster-set-w: 1760px; /* 10 * (160px + 16px) */
+      contain: layout paint style;
+    }
+    .hero-rows {
+      contain: layout paint style;
+      transform: translateZ(0);
+    }
+    .poster-row {
+      contain: layout paint style;
+    }
+    .poster-track {
+      transform: translate3d(0, 0, 0);
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      will-change: transform;
+    }
+    .poster {
+      background: var(--surface2);
+      contain: layout paint style;
+    }
+    .poster::before {
+      content: none;
+      background: none;
+    }
+    .poster img {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .track-a {
+      animation: hm-loop-left 42s linear infinite;
+    }
+    .track-b {
+      animation: hm-loop-right 50s linear infinite;
+    }
+    .hero-rows.is-offscreen .poster-track {
+      animation-play-state: paused !important;
+    }
+    @keyframes hm-loop-left {
+      0% { transform: translate3d(0, 0, 0); }
+      100% { transform: translate3d(calc(var(--poster-set-w) * -1), 0, 0); }
+    }
+    @keyframes hm-loop-right {
+      0% { transform: translate3d(calc(var(--poster-set-w) * -1), 0, 0); }
+      100% { transform: translate3d(0, 0, 0); }
+    }
+    @media (max-width: 960px) {
+      .hero {
+        --poster-set-w: 1440px; /* 10 * (128px + 16px) */
+      }
+    }
+    @media (max-width: 560px) {
+      .hero {
+        --poster-set-w: 1200px; /* 10 * (104px + 16px) */
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .track-a,
+      .track-b {
+        animation: none;
+        transform: translate3d(0, 0, 0);
+      }
+    }
+
+    /* ============ FAQ ACCORDION ============ */
+    .faq-list {
+      max-width: 780px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      overflow: hidden;
+      transition: border-color .22s ease, background-color .22s ease;
+    }
+    .faq-item:hover {
+      border-color: rgba(110, 161, 255, 0.3);
+    }
+    .faq-item.is-open {
+      border-color: rgba(110, 161, 255, 0.42);
+      background: rgba(36, 44, 41, 0.72);
+    }
+    .faq-trigger {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 20px 24px;
+      background: transparent;
+      border: none;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.55;
+      text-align: start;
+      cursor: pointer;
+      transition: color .2s ease;
+    }
+    .faq-trigger:hover {
+      color: var(--blue-bright);
+    }
+    .faq-trigger:focus-visible {
+      outline: 2px solid var(--blue-bright);
+      outline-offset: -2px;
+      border-radius: 16px;
+    }
+    .faq-item.is-open .faq-trigger {
+      color: var(--blue-bright);
+    }
+    .faq-chevron {
+      width: 32px;
+      height: 32px;
+      min-width: 32px;
+      border-radius: 10px;
+      background: rgba(54, 114, 255, 0.12);
+      color: var(--blue-bright);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: transform .3s cubic-bezier(0.22, 1, 0.36, 1), background-color .22s ease;
+    }
+    .faq-chevron svg {
+      width: 18px;
+      height: 18px;
+    }
+    .faq-item.is-open .faq-chevron {
+      transform: rotate(180deg);
+      background: rgba(54, 114, 255, 0.22);
+    }
+    .faq-panel {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      transition: grid-template-rows .32s cubic-bezier(0.22, 1, 0.36, 1), opacity .24s ease;
+    }
+    .faq-item.is-open .faq-panel {
+      grid-template-rows: 1fr;
+      opacity: 1;
+    }
+    .faq-panel-inner {
+      overflow: hidden;
+    }
+    .faq-answer {
+      margin: 0 24px;
+      padding: 14px 0 20px;
+      border-top: 1px solid rgba(40, 50, 47, 0.75);
+      font-size: 14px;
+      line-height: 1.85;
+      color: var(--text-dim);
+    }
+    @media (max-width: 560px) {
+      .faq-trigger {
+        padding: 16px 18px;
+        font-size: 14.5px;
+        gap: 12px;
+      }
+      .faq-chevron {
+        width: 28px;
+        height: 28px;
+        min-width: 28px;
+        border-radius: 9px;
+      }
+      .faq-answer {
+        margin: 0 18px;
+        padding: 12px 0 16px;
+        font-size: 13.5px;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .faq-item,
+      .faq-trigger,
+      .faq-chevron,
+      .faq-panel {
+        transition: none;
+      }
+    }
+
+    /* ============ FEATURES GRID (6 balanced cards) ============ */
+    #features .feature-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+    @media (max-width: 960px) {
+      #features .feature-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    @media (max-width: 560px) {
+      #features .feature-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* ============ SCREENSHOTS HORIZONTAL CAROUSEL ============ */
+    #screenshots {
+      padding: 90px 0 100px;
+    }
+    #screenshots .wrap {
+      max-width: 1320px;
+    }
+    .screens-carousel-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      width: 100%;
+    }
+    .screens-track {
+      flex: 1 1 auto;
+      min-width: 0;
+      width: 100%;
+      display: flex;
+      flex-wrap: nowrap;
+      align-items: flex-start;
+      justify-content: center;
+      gap: 22px;
+      overflow-x: auto;
+      overflow-y: hidden;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      -webkit-overflow-scrolling: touch;
+      padding: 12px 6px 20px;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(110, 161, 255, 0.35) transparent;
+    }
+    .screens-track.is-scrollable {
+      justify-content: flex-start;
+    }
+    .screens-track::-webkit-scrollbar {
+      height: 6px;
+    }
+    .screens-track::-webkit-scrollbar-track {
+      background: rgba(40, 50, 47, 0.45);
+      border-radius: 99px;
+    }
+    .screens-track::-webkit-scrollbar-thumb {
+      background: rgba(110, 161, 255, 0.4);
+      border-radius: 99px;
+    }
+    .screens-track::-webkit-scrollbar-thumb:hover {
+      background: rgba(110, 161, 255, 0.65);
+    }
+    .screen-slide {
+      flex: 0 0 auto;
+      scroll-snap-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+    #screenshots .phone,
+    #screenshots .phone.mid {
+      order: 0;
+      width: 224px;
+      height: 458px;
+      z-index: 1;
+      border-radius: 30px;
+      padding: 8px;
+      box-shadow: 0 24px 50px -24px rgba(0, 0, 0, 0.65), inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+    }
+    #screenshots .phone-screen {
+      border-radius: 22px;
+    }
+    .screen-caption {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-dim);
+      text-align: center;
+    }
+    .screens-nav-btn {
+      width: 40px;
+      height: 40px;
+      min-width: 40px;
+      border-radius: 50%;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background-color .2s ease, border-color .2s ease, color .2s ease, opacity .2s ease;
+      flex-shrink: 0;
+    }
+    .screens-nav-btn:hover {
+      background: var(--surface2);
+      border-color: rgba(110, 161, 255, 0.45);
+      color: var(--blue-bright);
+    }
+    .screens-nav-btn:focus-visible {
+      outline: 2px solid var(--blue-bright);
+      outline-offset: 2px;
+    }
+    .screens-nav-btn.is-hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+    .screens-nav-btn svg {
+      width: 18px;
+      height: 18px;
+    }
+    @media (max-width: 768px) {
+      .screens-nav-btn {
+        display: none;
+      }
+      .screens-track {
+        gap: 16px;
+        padding: 8px 4px 16px;
+      }
+      #screenshots .phone,
+      #screenshots .phone.mid {
+        width: 204px;
+        height: 418px;
+      }
+    }
+
+    /* ============ INSTALL GUIDE SECTION ============ */
+    #install {
+      border-top: 1px solid var(--line);
+      background: var(--bg);
+    }
+    .install-steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-bottom: 24px;
+    }
+    .install-step-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 26px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      transition: border-color .22s ease, transform .22s ease;
+    }
+    .install-step-card:hover {
+      border-color: rgba(110, 161, 255, 0.35);
+      transform: translateY(-3px);
+    }
+    .install-step-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .install-step-num {
+      width: 34px;
+      height: 34px;
+      min-width: 34px;
+      border-radius: 11px;
+      background: rgba(54, 114, 255, 0.14);
+      border: 1px solid rgba(110, 161, 255, 0.28);
+      color: var(--blue-bright);
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 700;
+      font-size: 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .install-step-title {
+      font-size: 16.5px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .install-step-desc {
+      font-size: 13.5px;
+      line-height: 1.8;
+      color: var(--text-dim);
+    }
+
+    .install-trouble {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 30px 28px;
+    }
+    .install-trouble-head {
+      margin-bottom: 18px;
+    }
+    .install-trouble-title {
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+    .install-trouble-sub {
+      font-size: 13.5px;
+      color: var(--text-dim);
+    }
+    .install-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    .install-tab {
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-dim);
+      background: var(--surface2);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 10px 16px;
+      cursor: pointer;
+      transition: background-color .2s ease, border-color .2s ease, color .2s ease;
+    }
+    .install-tab:hover {
+      color: var(--text);
+      border-color: rgba(110, 161, 255, 0.35);
+    }
+    .install-tab:focus-visible {
+      outline: 2px solid var(--blue-bright);
+      outline-offset: 2px;
+    }
+    .install-tab.is-active {
+      background: linear-gradient(135deg, var(--blue), #1e4fd6);
+      border-color: rgba(110, 161, 255, 0.5);
+      color: #ffffff;
+      font-weight: 700;
+    }
+    .install-solution {
+      background: rgba(15, 21, 19, 0.65);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 20px 22px;
+      min-height: 92px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 8px;
+      transition: opacity .18s ease;
+    }
+    .install-solution.is-switching {
+      opacity: 0;
+    }
+    .install-solution-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--blue-bright);
+    }
+    .install-solution-text {
+      font-size: 13.5px;
+      line-height: 1.85;
+      color: var(--text-dim);
+    }
+    @media (max-width: 960px) {
+      .install-steps {
+        grid-template-columns: 1fr;
+      }
+      .install-trouble {
+        padding: 24px 20px;
+      }
+    }
+    @media (max-width: 560px) {
+      .install-step-card {
+        padding: 22px 18px;
+      }
+      .install-tab {
+        font-size: 12.5px;
+        padding: 8px 13px;
+      }
+      .install-solution {
+        padding: 16px 16px;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .install-step-card,
+      .install-tab,
+      .install-solution {
+        transition: none;
+      }
+    }
   </style>
   <script>
     var isAdsActive = false;
@@ -218,55 +702,42 @@
       <div class="poster-track track-a">
         <!-- Set 1 -->
         <div class="poster-set">
-          <div class="poster"><img src="https://3asq.online/wp-content/uploads/2019/04/v1-1-175x238.jpg" alt="مانهوا ومانغا مترجمة - Hikari Manga" width="160" height="224" decoding="async"></div>
-          <div class="poster"><img src="https://3asq.online/wp-content/uploads/2019/04/00-175x238.jpg" alt="مانهوا ومانغا مترجمة - Hikari Manga" width="160" height="224" decoding="async"></div>
-          <div class="poster"><img src="https://3asq.online/wp-content/uploads/2019/03/cover_250x350-175x238.jpg" alt="مانهوا ومانغا مترجمة - Hikari Manga" width="160" height="224" decoding="async"></div>
-          <div class="poster"><img src="https://3asq.online/wp-content/uploads/2024/03/cover-175x238.jpg" alt="مانهوا ومانغا مترجمة - Hikari Manga" width="160" height="224" decoding="async"></div>
-          <div class="poster"><img src="https://3asq.online/wp-content/uploads/2021/11/cover1-175x238.png" alt="مانهوا ومانغا مترجمة - Hikari Manga" width="160" height="224" decoding="async"></div>
-          <div class="poster"><img src="https://3asq.online/wp-content/uploads/2019/04/F909tJfWsAAFfQS-175x238.jpg" alt="مانهوا ومانغا مترجمة - Hikari Manga" width="160" height="224" decoding="async"></div>
-          <div class="poster"><img src="https://3asq.online/wp-content/uploads/2019/08/01-02-1-175x238.png" alt="مانهوا ومانغا مترجمة - Hikari Manga" width="160" height="224" decoding="async"></div>
-          <div class="poster"><img src="https://3asq.online/wp-content/uploads/2024/02/00a-175x238.jpg" alt="مانهوا ومانغا مترجمة - Hikari Manga" width="160" height="224" decoding="async"></div>
-          <div class="poster"><img src="https://3asq.online/wp-content/uploads/2022/01/IMG_3100-175x238.jpeg" alt="مانهوا ومانغا مترجمة - Hikari Manga" width="160" height="224" decoding="async"></div>
-          <div class="poster"><img src="https://3asq.online/wp-content/uploads/2024/04/1-175x238.png" alt="مانهوا ومانغا مترجمة - Hikari Manga" width="160" height="224" decoding="async"></div>
+          <div class="poster"><img src="assets/poster-01.jpg" alt="مانهوا ومانغا مترجمة - Hikari Manga" width="160" height="224" decoding="async"></div>
+          <div class="poster"><img src="assets/poster-02.jpg" alt="مانهوا ومانغا مترجمة - Hikari Manga" width="160" height="224" decoding="async"></div>
+          <div class="poster"><img src="assets/poster-03.jpg" alt="مانهوا ومانغا مترجمة - Hikari Manga" width="160" height="224" decoding="async"></div>
+          <div class="poster"><img src="assets/poster-04.jpg" alt="مانهوا ومانغا مترجمة - Hikari Manga" width="160" height="224" decoding="async"></div>
+          <div class="poster"><img src="assets/poster-05.png" alt="مانهوا ومانغا مترجمة - Hikari Manga" width="160" height="224" decoding="async"></div>
+          <div class="poster"><img src="assets/poster-06.jpg" alt="مانهوا ومانغا مترجمة - Hikari Manga" width="160" height="224" decoding="async"></div>
+          <div class="poster"><img src="assets/poster-07.png" alt="مانهوا ومانغا مترجمة - Hikari Manga" width="160" height="224" decoding="async"></div>
+          <div class="poster"><img src="assets/poster-08.jpg" alt="مانهوا ومانغا مترجمة - Hikari Manga" width="160" height="224" decoding="async"></div>
+          <div class="poster"><img src="assets/poster-09.jpeg" alt="مانهوا ومانغا مترجمة - Hikari Manga" width="160" height="224" decoding="async"></div>
+          <div class="poster"><img src="assets/poster-10.png" alt="مانهوا ومانغا مترجمة - Hikari Manga" width="160" height="224" decoding="async"></div>
         </div>
-        <!-- Set 2 -->
-        <div class="poster-set">
-          <div class="poster"><img src="https://3asq.online/wp-content/uploads/2019/04/v1-1-175x238.jpg" alt="مانهوا ومانغا مترجمة - Hikari Manga" width="160" height="224" decoding="async"></div>
-          <div class="poster"><img src="https://3asq.online/wp-content/uploads/2019/04/00-175x238.jpg" alt="مانهوا ومانغا مترجمة - Hikari Manga" width="160" height="224" decoding="async"></div>
-          <div class="poster"><img src="https://3asq.online/wp-content/uploads/2019/03/cover_250x350-175x238.jpg" alt="مانهوا ومانغا مترجمة - Hikari Manga" width="160" height="224" decoding="async"></div>
-          <div class="poster"><img src="https://3asq.online/wp-content/uploads/2024/03/cover-175x238.jpg" alt="مانهوا ومانغا مترجمة - Hikari Manga" width="160" height="224" decoding="async"></div>
-          <div class="poster"><img src="https://3asq.online/wp-content/uploads/2021/11/cover1-175x238.png" alt="مانهوا ومانغا مترجمة - Hikari Manga" width="160" height="224" decoding="async"></div>
-          <div class="poster"><img src="https://3asq.online/wp-content/uploads/2019/04/F909tJfWsAAFfQS-175x238.jpg" alt="مانهوا ومانغا مترجمة - Hikari Manga" width="160" height="224" decoding="async"></div>
-          <div class="poster"><img src="https://3asq.online/wp-content/uploads/2019/08/01-02-1-175x238.png" alt="مانهوا ومانغا مترجمة - Hikari Manga" width="160" height="224" decoding="async"></div>
-          <div class="poster"><img src="https://3asq.online/wp-content/uploads/2024/02/00a-175x238.jpg" alt="مانهوا ومانغا مترجمة - Hikari Manga" width="160" height="224" decoding="async"></div>
-          <div class="poster"><img src="https://3asq.online/wp-content/uploads/2022/01/IMG_3100-175x238.jpeg" alt="مانهوا ومانغا مترجمة - Hikari Manga" width="160" height="224" decoding="async"></div>
-          <div class="poster"><img src="https://3asq.online/wp-content/uploads/2024/04/1-175x238.png" alt="مانهوا ومانغا مترجمة - Hikari Manga" width="160" height="224" decoding="async"></div>
+        <!-- Set 2 (نسخة للحركة الدائرية السلسة) -->
+        <div class="poster-set" aria-hidden="true">
+          <div class="poster"><img src="assets/poster-01.jpg" alt="" width="160" height="224" decoding="async"></div>
+          <div class="poster"><img src="assets/poster-02.jpg" alt="" width="160" height="224" decoding="async"></div>
+          <div class="poster"><img src="assets/poster-03.jpg" alt="" width="160" height="224" decoding="async"></div>
+          <div class="poster"><img src="assets/poster-04.jpg" alt="" width="160" height="224" decoding="async"></div>
+          <div class="poster"><img src="assets/poster-05.png" alt="" width="160" height="224" decoding="async"></div>
+          <div class="poster"><img src="assets/poster-06.jpg" alt="" width="160" height="224" decoding="async"></div>
+          <div class="poster"><img src="assets/poster-07.png" alt="" width="160" height="224" decoding="async"></div>
+          <div class="poster"><img src="assets/poster-08.jpg" alt="" width="160" height="224" decoding="async"></div>
+          <div class="poster"><img src="assets/poster-09.jpeg" alt="" width="160" height="224" decoding="async"></div>
+          <div class="poster"><img src="assets/poster-10.png" alt="" width="160" height="224" decoding="async"></div>
         </div>
-        <!-- Set 3 -->
-        <div class="poster-set">
-          <div class="poster"><img src="https://3asq.online/wp-content/uploads/2019/04/v1-1-175x238.jpg" alt="مانهوا ومانغا مترجمة - Hikari Manga" width="160" height="224" decoding="async"></div>
-          <div class="poster"><img src="https://3asq.online/wp-content/uploads/2019/04/00-175x238.jpg" alt="مانهوا ومانغا مترجمة - Hikari Manga" width="160" height="224" decoding="async"></div>
-          <div class="poster"><img src="https://3asq.online/wp-content/uploads/2019/03/cover_250x350-175x238.jpg" alt="مانهوا ومانغا مترجمة - Hikari Manga" width="160" height="224" decoding="async"></div>
-          <div class="poster"><img src="https://3asq.online/wp-content/uploads/2024/03/cover-175x238.jpg" alt="مانهوا ومانغا مترجمة - Hikari Manga" width="160" height="224" decoding="async"></div>
-          <div class="poster"><img src="https://3asq.online/wp-content/uploads/2021/11/cover1-175x238.png" alt="مانهوا ومانغا مترجمة - Hikari Manga" width="160" height="224" decoding="async"></div>
-          <div class="poster"><img src="https://3asq.online/wp-content/uploads/2019/04/F909tJfWsAAFfQS-175x238.jpg" alt="مانهوا ومانغا مترجمة - Hikari Manga" width="160" height="224" decoding="async"></div>
-          <div class="poster"><img src="https://3asq.online/wp-content/uploads/2019/08/01-02-1-175x238.png" alt="مانهوا ومانغا مترجمة - Hikari Manga" width="160" height="224" decoding="async"></div>
-          <div class="poster"><img src="https://3asq.online/wp-content/uploads/2024/02/00a-175x238.jpg" alt="مانهوا ومانغا مترجمة - Hikari Manga" width="160" height="224" decoding="async"></div>
-          <div class="poster"><img src="https://3asq.online/wp-content/uploads/2022/01/IMG_3100-175x238.jpeg" alt="مانهوا ومانغا مترجمة - Hikari Manga" width="160" height="224" decoding="async"></div>
-          <div class="poster"><img src="https://3asq.online/wp-content/uploads/2024/04/1-175x238.png" alt="مانهوا ومانغا مترجمة - Hikari Manga" width="160" height="224" decoding="async"></div>
-        </div>
-        <!-- Set 4 -->
-        <div class="poster-set">
-          <div class="poster"><img src="https://3asq.online/wp-content/uploads/2019/04/v1-1-175x238.jpg" alt="مانهوا ومانغا مترجمة - Hikari Manga" width="160" height="224" decoding="async"></div>
-          <div class="poster"><img src="https://3asq.online/wp-content/uploads/2019/04/00-175x238.jpg" alt="مانهوا ومانغا مترجمة - Hikari Manga" width="160" height="224" decoding="async"></div>
-          <div class="poster"><img src="https://3asq.online/wp-content/uploads/2019/03/cover_250x350-175x238.jpg" alt="مانهوا ومانغا مترجمة - Hikari Manga" width="160" height="224" decoding="async"></div>
-          <div class="poster"><img src="https://3asq.online/wp-content/uploads/2024/03/cover-175x238.jpg" alt="مانهوا ومانغا مترجمة - Hikari Manga" width="160" height="224" decoding="async"></div>
-          <div class="poster"><img src="https://3asq.online/wp-content/uploads/2021/11/cover1-175x238.png" alt="مانهوا ومانغا مترجمة - Hikari Manga" width="160" height="224" decoding="async"></div>
-          <div class="poster"><img src="https://3asq.online/wp-content/uploads/2019/04/F909tJfWsAAFfQS-175x238.jpg" alt="مانهوا ومانغا مترجمة - Hikari Manga" width="160" height="224" decoding="async"></div>
-          <div class="poster"><img src="https://3asq.online/wp-content/uploads/2019/08/01-02-1-175x238.png" alt="مانهوا ومانغا مترجمة - Hikari Manga" width="160" height="224" decoding="async"></div>
-          <div class="poster"><img src="https://3asq.online/wp-content/uploads/2024/02/00a-175x238.jpg" alt="مانهوا ومانغا مترجمة - Hikari Manga" width="160" height="224" decoding="async"></div>
-          <div class="poster"><img src="https://3asq.online/wp-content/uploads/2022/01/IMG_3100-175x238.jpeg" alt="مانهوا ومانغا مترجمة - Hikari Manga" width="160" height="224" decoding="async"></div>
-          <div class="poster"><img src="https://3asq.online/wp-content/uploads/2024/04/1-175x238.png" alt="مانهوا ومانغا مترجمة - Hikari Manga" width="160" height="224" decoding="async"></div>
+        <!-- Set 3 (لتغطية الشاشات العريضة بدون أي فراغ) -->
+        <div class="poster-set" aria-hidden="true">
+          <div class="poster"><img src="assets/poster-01.jpg" alt="" width="160" height="224" decoding="async"></div>
+          <div class="poster"><img src="assets/poster-02.jpg" alt="" width="160" height="224" decoding="async"></div>
+          <div class="poster"><img src="assets/poster-03.jpg" alt="" width="160" height="224" decoding="async"></div>
+          <div class="poster"><img src="assets/poster-04.jpg" alt="" width="160" height="224" decoding="async"></div>
+          <div class="poster"><img src="assets/poster-05.png" alt="" width="160" height="224" decoding="async"></div>
+          <div class="poster"><img src="assets/poster-06.jpg" alt="" width="160" height="224" decoding="async"></div>
+          <div class="poster"><img src="assets/poster-07.png" alt="" width="160" height="224" decoding="async"></div>
+          <div class="poster"><img src="assets/poster-08.jpg" alt="" width="160" height="224" decoding="async"></div>
+          <div class="poster"><img src="assets/poster-09.jpeg" alt="" width="160" height="224" decoding="async"></div>
+          <div class="poster"><img src="assets/poster-10.png" alt="" width="160" height="224" decoding="async"></div>
         </div>
       </div>
     </div>
@@ -276,55 +747,42 @@
       <div class="poster-track track-b">
         <!-- Set 1 -->
         <div class="poster-set">
-          <div class="poster"><img src="https://3asq.online/wp-content/uploads/2019/04/169452l-175x238.jpg" alt="تحميل مانغا مترجمة للعربية - Hikari Manga" width="160" height="224" decoding="async"></div>
-          <div class="poster"><img src="https://3asq.online/wp-content/uploads/2019/04/CDC-175x238.jpg" alt="تحميل مانغا مترجمة للعربية - Hikari Manga" width="160" height="224" decoding="async"></div>
-          <div class="poster"><img src="https://3asq.online/wp-content/uploads/2022/06/upscaled_4x-UltraSharp-5-175x238.webp" alt="تحميل مانغا مترجمة للعربية - Hikari Manga" width="160" height="224" decoding="async"></div>
-          <div class="poster"><img src="https://3asq.online/wp-content/uploads/2025/07/بدون-اسم203-175x238.png" alt="تحميل مانغا مترجمة للعربية - Hikari Manga" width="160" height="224" decoding="async"></div>
-          <div class="poster"><img src="https://3asq.online/wp-content/uploads/2019/04/cover_250x350-5-175x238.jpg" alt="تحميل مانغا مترجمة للعربية - Hikari Manga" width="160" height="224" decoding="async"></div>
-          <div class="poster"><img src="https://3asq.online/wp-content/uploads/2019/05/31477-175x238.jpeg" alt="تحميل مانغا مترجمة للعربية - Hikari Manga" width="160" height="224" decoding="async"></div>
-          <div class="poster"><img src="https://3asq.online/wp-content/uploads/2019/05/ROT-175x238.jpg" alt="تحميل مانغا مترجمة للعربية - Hikari Manga" width="160" height="224" decoding="async"></div>
-          <div class="poster"><img src="https://3asq.online/wp-content/uploads/2024/03/JP_Volume_32-175x238.webp" alt="تحميل مانغا مترجمة للعربية - Hikari Manga" width="160" height="224" decoding="async"></div>
-          <div class="poster"><img src="https://3asq.online/wp-content/uploads/2025/07/1000132867.jpg" alt="تحميل مانغا مترجمة للعربية - Hikari Manga" width="160" height="224" decoding="async"></div>
-          <div class="poster"><img src="https://3asq.online/wp-content/uploads/2022/07/8501749-71vkehyw5l-175x238.jpg" alt="تحميل مانغا مترجمة للعربية - Hikari Manga" width="160" height="224" decoding="async"></div>
+          <div class="poster"><img src="assets/poster-11.jpg" alt="تحميل مانغا مترجمة للعربية - Hikari Manga" width="160" height="224" decoding="async"></div>
+          <div class="poster"><img src="assets/poster-12.jpg" alt="تحميل مانغا مترجمة للعربية - Hikari Manga" width="160" height="224" decoding="async"></div>
+          <div class="poster"><img src="assets/poster-13.webp" alt="تحميل مانغا مترجمة للعربية - Hikari Manga" width="160" height="224" decoding="async"></div>
+          <div class="poster"><img src="assets/poster-14.png" alt="تحميل مانغا مترجمة للعربية - Hikari Manga" width="160" height="224" decoding="async"></div>
+          <div class="poster"><img src="assets/poster-15.jpg" alt="تحميل مانغا مترجمة للعربية - Hikari Manga" width="160" height="224" decoding="async"></div>
+          <div class="poster"><img src="assets/poster-16.jpeg" alt="تحميل مانغا مترجمة للعربية - Hikari Manga" width="160" height="224" decoding="async"></div>
+          <div class="poster"><img src="assets/poster-17.jpg" alt="تحميل مانغا مترجمة للعربية - Hikari Manga" width="160" height="224" decoding="async"></div>
+          <div class="poster"><img src="assets/poster-18.webp" alt="تحميل مانغا مترجمة للعربية - Hikari Manga" width="160" height="224" decoding="async"></div>
+          <div class="poster"><img src="assets/poster-19.jpg" alt="تحميل مانغا مترجمة للعربية - Hikari Manga" width="160" height="224" decoding="async"></div>
+          <div class="poster"><img src="assets/poster-20.jpg" alt="تحميل مانغا مترجمة للعربية - Hikari Manga" width="160" height="224" decoding="async"></div>
         </div>
-        <!-- Set 2 -->
-        <div class="poster-set">
-          <div class="poster"><img src="https://3asq.online/wp-content/uploads/2019/04/169452l-175x238.jpg" alt="تحميل مانغا مترجمة للعربية - Hikari Manga" width="160" height="224" decoding="async"></div>
-          <div class="poster"><img src="https://3asq.online/wp-content/uploads/2019/04/CDC-175x238.jpg" alt="تحميل مانغا مترجمة للعربية - Hikari Manga" width="160" height="224" decoding="async"></div>
-          <div class="poster"><img src="https://3asq.online/wp-content/uploads/2022/06/upscaled_4x-UltraSharp-5-175x238.webp" alt="تحميل مانغا مترجمة للعربية - Hikari Manga" width="160" height="224" decoding="async"></div>
-          <div class="poster"><img src="https://3asq.online/wp-content/uploads/2025/07/بدون-اسم203-175x238.png" alt="تحميل مانغا مترجمة للعربية - Hikari Manga" width="160" height="224" decoding="async"></div>
-          <div class="poster"><img src="https://3asq.online/wp-content/uploads/2019/04/cover_250x350-5-175x238.jpg" alt="تحميل مانغا مترجمة للعربية - Hikari Manga" width="160" height="224" decoding="async"></div>
-          <div class="poster"><img src="https://3asq.online/wp-content/uploads/2019/05/31477-175x238.jpeg" alt="تحميل مانغا مترجمة للعربية - Hikari Manga" width="160" height="224" decoding="async"></div>
-          <div class="poster"><img src="https://3asq.online/wp-content/uploads/2019/05/ROT-175x238.jpg" alt="تحميل مانغا مترجمة للعربية - Hikari Manga" width="160" height="224" decoding="async"></div>
-          <div class="poster"><img src="https://3asq.online/wp-content/uploads/2024/03/JP_Volume_32-175x238.webp" alt="تحميل مانغا مترجمة للعربية - Hikari Manga" width="160" height="224" decoding="async"></div>
-          <div class="poster"><img src="https://3asq.online/wp-content/uploads/2025/07/1000132867.jpg" alt="تحميل مانغا مترجمة للعربية - Hikari Manga" width="160" height="224" decoding="async"></div>
-          <div class="poster"><img src="https://3asq.online/wp-content/uploads/2022/07/8501749-71vkehyw5l-175x238.jpg" alt="تحميل مانغا مترجمة للعربية - Hikari Manga" width="160" height="224" decoding="async"></div>
+        <!-- Set 2 (نسخة للحركة الدائرية السلسة) -->
+        <div class="poster-set" aria-hidden="true">
+          <div class="poster"><img src="assets/poster-11.jpg" alt="" width="160" height="224" decoding="async"></div>
+          <div class="poster"><img src="assets/poster-12.jpg" alt="" width="160" height="224" decoding="async"></div>
+          <div class="poster"><img src="assets/poster-13.webp" alt="" width="160" height="224" decoding="async"></div>
+          <div class="poster"><img src="assets/poster-14.png" alt="" width="160" height="224" decoding="async"></div>
+          <div class="poster"><img src="assets/poster-15.jpg" alt="" width="160" height="224" decoding="async"></div>
+          <div class="poster"><img src="assets/poster-16.jpeg" alt="" width="160" height="224" decoding="async"></div>
+          <div class="poster"><img src="assets/poster-17.jpg" alt="" width="160" height="224" decoding="async"></div>
+          <div class="poster"><img src="assets/poster-18.webp" alt="" width="160" height="224" decoding="async"></div>
+          <div class="poster"><img src="assets/poster-19.jpg" alt="" width="160" height="224" decoding="async"></div>
+          <div class="poster"><img src="assets/poster-20.jpg" alt="" width="160" height="224" decoding="async"></div>
         </div>
-        <!-- Set 3 -->
-        <div class="poster-set">
-          <div class="poster"><img src="https://3asq.online/wp-content/uploads/2019/04/169452l-175x238.jpg" alt="تحميل مانغا مترجمة للعربية - Hikari Manga" width="160" height="224" decoding="async"></div>
-          <div class="poster"><img src="https://3asq.online/wp-content/uploads/2019/04/CDC-175x238.jpg" alt="تحميل مانغا مترجمة للعربية - Hikari Manga" width="160" height="224" decoding="async"></div>
-          <div class="poster"><img src="https://3asq.online/wp-content/uploads/2022/06/upscaled_4x-UltraSharp-5-175x238.webp" alt="تحميل مانغا مترجمة للعربية - Hikari Manga" width="160" height="224" decoding="async"></div>
-          <div class="poster"><img src="https://3asq.online/wp-content/uploads/2025/07/بدون-اسم203-175x238.png" alt="تحميل مانغا مترجمة للعربية - Hikari Manga" width="160" height="224" decoding="async"></div>
-          <div class="poster"><img src="https://3asq.online/wp-content/uploads/2019/04/cover_250x350-5-175x238.jpg" alt="تحميل مانغا مترجمة للعربية - Hikari Manga" width="160" height="224" decoding="async"></div>
-          <div class="poster"><img src="https://3asq.online/wp-content/uploads/2019/05/31477-175x238.jpeg" alt="تحميل مانغا مترجمة للعربية - Hikari Manga" width="160" height="224" decoding="async"></div>
-          <div class="poster"><img src="https://3asq.online/wp-content/uploads/2019/05/ROT-175x238.jpg" alt="تحميل مانغا مترجمة للعربية - Hikari Manga" width="160" height="224" decoding="async"></div>
-          <div class="poster"><img src="https://3asq.online/wp-content/uploads/2024/03/JP_Volume_32-175x238.webp" alt="تحميل مانغا مترجمة للعربية - Hikari Manga" width="160" height="224" decoding="async"></div>
-          <div class="poster"><img src="https://3asq.online/wp-content/uploads/2025/07/1000132867.jpg" alt="تحميل مانغا مترجمة للعربية - Hikari Manga" width="160" height="224" decoding="async"></div>
-          <div class="poster"><img src="https://3asq.online/wp-content/uploads/2022/07/8501749-71vkehyw5l-175x238.jpg" alt="تحميل مانغا مترجمة للعربية - Hikari Manga" width="160" height="224" decoding="async"></div>
-        </div>
-        <!-- Set 4 -->
-        <div class="poster-set">
-          <div class="poster"><img src="https://3asq.online/wp-content/uploads/2019/04/169452l-175x238.jpg" alt="تحميل مانغا مترجمة للعربية - Hikari Manga" width="160" height="224" decoding="async"></div>
-          <div class="poster"><img src="https://3asq.online/wp-content/uploads/2019/04/CDC-175x238.jpg" alt="تحميل مانغا مترجمة للعربية - Hikari Manga" width="160" height="224" decoding="async"></div>
-          <div class="poster"><img src="https://3asq.online/wp-content/uploads/2022/06/upscaled_4x-UltraSharp-5-175x238.webp" alt="تحميل مانغا مترجمة للعربية - Hikari Manga" width="160" height="224" decoding="async"></div>
-          <div class="poster"><img src="https://3asq.online/wp-content/uploads/2025/07/بدون-اسم203-175x238.png" alt="تحميل مانغا مترجمة للعربية - Hikari Manga" width="160" height="224" decoding="async"></div>
-          <div class="poster"><img src="https://3asq.online/wp-content/uploads/2019/04/cover_250x350-5-175x238.jpg" alt="تحميل مانغا مترجمة للعربية - Hikari Manga" width="160" height="224" decoding="async"></div>
-          <div class="poster"><img src="https://3asq.online/wp-content/uploads/2019/05/31477-175x238.jpeg" alt="تحميل مانغا مترجمة للعربية - Hikari Manga" width="160" height="224" decoding="async"></div>
-          <div class="poster"><img src="https://3asq.online/wp-content/uploads/2019/05/ROT-175x238.jpg" alt="تحميل مانغا مترجمة للعربية - Hikari Manga" width="160" height="224" decoding="async"></div>
-          <div class="poster"><img src="https://3asq.online/wp-content/uploads/2024/03/JP_Volume_32-175x238.webp" alt="تحميل مانغا مترجمة للعربية - Hikari Manga" width="160" height="224" decoding="async"></div>
-          <div class="poster"><img src="https://3asq.online/wp-content/uploads/2025/07/1000132867.jpg" alt="تحميل مانغا مترجمة للعربية - Hikari Manga" width="160" height="224" decoding="async"></div>
-          <div class="poster"><img src="https://3asq.online/wp-content/uploads/2022/07/8501749-71vkehyw5l-175x238.jpg" alt="تحميل مانغا مترجمة للعربية - Hikari Manga" width="160" height="224" decoding="async"></div>
+        <!-- Set 3 (لتغطية الشاشات العريضة بدون أي فراغ) -->
+        <div class="poster-set" aria-hidden="true">
+          <div class="poster"><img src="assets/poster-11.jpg" alt="" width="160" height="224" decoding="async"></div>
+          <div class="poster"><img src="assets/poster-12.jpg" alt="" width="160" height="224" decoding="async"></div>
+          <div class="poster"><img src="assets/poster-13.webp" alt="" width="160" height="224" decoding="async"></div>
+          <div class="poster"><img src="assets/poster-14.png" alt="" width="160" height="224" decoding="async"></div>
+          <div class="poster"><img src="assets/poster-15.jpg" alt="" width="160" height="224" decoding="async"></div>
+          <div class="poster"><img src="assets/poster-16.jpeg" alt="" width="160" height="224" decoding="async"></div>
+          <div class="poster"><img src="assets/poster-17.jpg" alt="" width="160" height="224" decoding="async"></div>
+          <div class="poster"><img src="assets/poster-18.webp" alt="" width="160" height="224" decoding="async"></div>
+          <div class="poster"><img src="assets/poster-19.jpg" alt="" width="160" height="224" decoding="async"></div>
+          <div class="poster"><img src="assets/poster-20.jpg" alt="" width="160" height="224" decoding="async"></div>
         </div>
       </div>
     </div>
@@ -338,9 +796,9 @@
         <div class="hero-mark"><span>湊</span></div>
         <div class="hero-wordmark">Hikari Manga</div>
       </div>
-      <h1 class="hero-tagline">اقرأ المانغا, المانهوا والمانها الصينية مترجمة للعربية</h1>
+      <h1 class="hero-tagline">اقرأ المانغا, المانهوا والروايات مترجمة للعربية</h1>
       <p class="hero-desc">
-        قم بـ <strong>تحميل تطبيق Hikari Manga (هيكاري مانجا) APK للاندرويد</strong> مجاناً. استمتع بمكتبة ضخمة من المانهوا والمانغا المترجمة للعربية مع خاصية الترجمة التلقائية الفورية للفصول، القراءة بدون إنترنت، ومصادر متعددة!
+        قم بـ <strong>تحميل تطبيق Hikari Manga (هيكاري مانجا) APK للاندرويد</strong> مجاناً. استمتع بمكتبة ضخمة من المانهوا ,المانغا والروايات المترجمة للعربية مع خاصية الترجمة التلقائية الفورية للفصول، القراءة بدون إنترنت، ومصادر متعددة!
       </p>
       <div class="hero-actions">
         <div class="btn-wrapper">
@@ -385,41 +843,57 @@
 <section class="section" id="features">
   <div class="wrap">
     <div class="section-head">
-      <h2 class="section-title">من أفضل تطبيقات قراءة المانغا والمانهوا على الاوندرويد</h2>
-      <p class="section-sub">صُمم Hikari Manga ليجعل قراءة وتنزيل المانهوا والمانغا المترجمة أسهل وأسرع</p>
+      <h2 class="section-title">من أفضل تطبيقات قراءة المانغا ,المانهوا والروايات على الأندرويد</h2>
+      <p class="section-sub">صُمم Hikari Manga ليجعل قراءة وترجمة وتنظيم أعمالك المفضلة أسهل وأسرع</p>
     </div>
 
     <div class="feature-grid">
       <div class="feature-card">
         <div class="feature-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16v12H4z"/><path d="M4 8l8 5 8-5"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg>
         </div>
         <div class="feature-title">ترجمة تلقائية فورية</div>
-        <div class="feature-desc">استخراج وترجمة النصوص من صفحات الفصول الإنجليزية مباشرة داخل التطبيق بالذكاء الاصطناعي، دون الحاجة لأي أداة خارجية.</div>
-      </div>
-
-      <div class="feature-card">
-        <div class="feature-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v13m0 0-4-4m4 4 4-4"/><path d="M4 19h16"/></svg>
-        </div>
-        <div class="feature-title">تحميل وقراءة بدون انترنت</div>
-        <div class="feature-desc">حمّل فصول المانهوا والمانغا المفضلة لديك بصيغة عالي الجودة واقرأها في أي وقت وأي مكان بدون اتصال بالإنترنت.</div>
+        <div class="feature-desc">ترجم الفصول الإنجليزية مباشرة داخل القارئ بوضع تلقائي أو يدوي، مع دعم العديد من محركات الترجمة سواءا المجانية او التي تعتمد على API وتخصيص الخط واللون.</div>
       </div>
 
       <div class="feature-card">
         <div class="feature-icon">
           <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5.5" rx="7" ry="2.5"/><path d="M5 5.5v6c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-6"/><path d="M5 11.5v6c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-6"/></svg>
         </div>
-        <div class="feature-title">سيرفرات مانجا ومانهوا متنوعة وسريعة</div>
-        <div class="feature-desc">اختر بين عدة سيرفرات ومصادرعربية وإنجليزية مشهورة لتصفح المانجا والمانهوا بسرعة عالية بدون تقطيع.</div>
+        <div class="feature-title">أكثر من 70 مصدراً نشطاً</div>
+        <div class="feature-desc">تصفح العديد من المصادر العربية والإنجليزية للمانغا ,المانهوا والروايات، مع بحث متعدد المصادر وتصفية بالتصنيفات وتبديل سريع بين السيرفرات.</div>
       </div>
 
       <div class="feature-card">
         <div class="feature-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v13m0 0-4-4m4 4 4-4"/><path d="M4 19h16"/></svg>
         </div>
-        <div class="feature-title">تحديثات فورية للفصول</div>
-        <div class="feature-desc">إشعارات فورية عند صدور فصول جديدة للمانهوا التي تتابعها لتكون أول من يقرأ الأحداث الجديدة.</div>
+        <div class="feature-title">تحميل وقراءة بدون إنترنت</div>
+        <div class="feature-desc">حمّل الفصول المفضلة لديك واقرأها في أي وقت دون اتصال، مع خيار دمج الترجمة التلقائية داخل صفحات الفصول الإنجليزية أثناء التحميل.</div>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        </div>
+        <div class="feature-title">مكتبة متكاملة وقوائم مخصصة</div>
+        <div class="feature-desc">نظّم أعمالك المفضلة في قوائمك الخاصة، وارجع لموضع قراءتك فوراً عبر شريط متابعة القراءة وسجل القراءة وإحصائياتك التفصيلية.</div>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+        </div>
+        <div class="feature-title">حفظ محلي ونسخ احتياطي</div>
+        <div class="feature-desc">تُحفظ بياناتك ومكتبتك محلياً على جهازك دون الحاجة لإنشاء حساب، مع نظام نسخ احتياطي يدوي أو تلقائي دوري واستعادة سهلة في أي وقت.</div>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 2v4"/><path d="M16 2v4"/><path d="M7 10h10"/><path d="M7 14h6"/></svg>
+        </div>
+        <div class="feature-title">قارئ مرن وإدارة ذكية للفصول</div>
+        <div class="feature-desc">يدعم القراءة العمودية والأفقية (RTL / LTR)، والبحث والفرز السريع داخل قوائم الفصول الطويلة، وتأشير الفصول المقروءة، وإشعارات الفصول الجديدة.</div>
       </div>
     </div>
   </div>
@@ -491,40 +965,121 @@
       <p class="section-sub">شاهد واجهة تطبيق هيكاري مانجا المصممة خصيصاً للمستخدم العربي</p>
     </div>
 
-    <div class="screens-row">
-      <div class="phone">
-        <div class="phone-notch"></div>
-        <div class="phone-screen">
-          <img src="screenshots/1.jpeg" alt="تحميل تطبيق Hikari Manga - الواجهة الرئيسية للمانغا والمانهوا">
+    <div class="screens-carousel-wrap">
+      <button type="button" class="screens-nav-btn" id="screensPrevBtn" aria-label="التمرير للسابق">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+      </button>
+
+      <div class="screens-track" id="screensTrack" tabindex="0" aria-label="لقطات شاشة من تطبيق Hikari Manga">
+        <div class="screen-slide">
+          <div class="phone">
+            <div class="phone-notch"></div>
+            <div class="phone-screen">
+              <img src="screenshots/3.jpeg" alt="الواجهة الرئيسية والأعمال الرائجة في تطبيق Hikari Manga" loading="lazy" decoding="async">
+            </div>
+          </div>
+          <span class="screen-caption">الواجهة الرئيسية</span>
+        </div>
+
+        <div class="screen-slide">
+          <div class="phone">
+            <div class="phone-notch"></div>
+            <div class="phone-screen">
+              <img src="screenshots/2.jpeg" alt="صفحة تفاصيل العمل والقصة وعدد الفصول في تطبيق هيكاري مانجا" loading="lazy" decoding="async">
+            </div>
+          </div>
+          <span class="screen-caption">تفاصيل العمل</span>
+        </div>
+
+        <div class="screen-slide">
+          <div class="phone">
+            <div class="phone-notch"></div>
+            <div class="phone-screen">
+              <img src="screenshots/4.jpeg" alt="قائمة الفصول مع البحث والفرز والتحميل في Hikari Manga" loading="lazy" decoding="async">
+            </div>
+          </div>
+          <span class="screen-caption">قائمة الفصول</span>
+        </div>
+
+        <div class="screen-slide">
+          <div class="phone">
+            <div class="phone-notch"></div>
+            <div class="phone-screen">
+              <img src="screenshots/1.jpeg" alt="قائمة اختيار المصادر العربية والإنجليزية في تطبيق Hikari Manga" loading="lazy" decoding="async">
+            </div>
+          </div>
+          <span class="screen-caption">اختيار المصدر</span>
+        </div>
+
+        <div class="screen-slide">
+          <div class="phone">
+            <div class="phone-notch"></div>
+            <div class="phone-screen">
+              <img src="screenshots/5.jpeg" alt="الملف الشخصي وإحصائيات القراءة في تطبيق هيكاري مانجا" loading="lazy" decoding="async">
+            </div>
+          </div>
+          <span class="screen-caption">الملف الشخصي والإحصائيات</span>
         </div>
       </div>
 
-      <div class="phone">
-        <div class="phone-notch"></div>
-        <div class="phone-screen">
-          <img src="screenshots/3.jpeg" alt="قراءة المانهوا الكورية مترجمة للعربية في تطبيق Hikari Manga">
+      <button type="button" class="screens-nav-btn" id="screensNextBtn" aria-label="التمرير للتالي">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- HOW TO INSTALL -->
+<section class="section" id="install">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 class="section-title">طريقة تثبيت تطبيق Hikari Manga</h2>
+      <p class="section-sub">ثلاث خطوات بسيطة لتحميل التطبيق وتثبيته على أندرويد</p>
+    </div>
+
+    <div class="install-steps">
+      <div class="install-step-card">
+        <div class="install-step-head">
+          <span class="install-step-num" aria-hidden="true">1</span>
+          <h3 class="install-step-title">حمّل التطبيق</h3>
         </div>
+        <p class="install-step-desc">اضغط على زر التحميل في أعلى الصفحة لتنزيل ملف APK على هاتفك.</p>
       </div>
 
-      <div class="phone mid">
-        <div class="phone-notch"></div>
-        <div class="phone-screen">
-          <img src="screenshots/5.jpeg" alt="تحميل فصول المانغا بدون انترنت في Hikari Manga APK">
+      <div class="install-step-card">
+        <div class="install-step-head">
+          <span class="install-step-num" aria-hidden="true">2</span>
+          <h3 class="install-step-title">افتح ملف APK</h3>
         </div>
+        <p class="install-step-desc">افتح الملف من التنزيلات. إذا طلب الهاتف إذن التثبيت من هذا المصدر، اسمح به للتطبيق الذي فتحت منه الملف فقط.</p>
       </div>
 
-      <div class="phone">
-        <div class="phone-notch"></div>
-        <div class="phone-screen">
-          <img src="screenshots/4.jpeg" alt="ميزة الترجمة التلقائية للفصول الإنجليزية - Hikari Manga">
+      <div class="install-step-card">
+        <div class="install-step-head">
+          <span class="install-step-num" aria-hidden="true">3</span>
+          <h3 class="install-step-title">ثبّت وافتح التطبيق</h3>
         </div>
+        <p class="install-step-desc">اضغط «تثبيت» ثم «فتح» بعد اكتمال التثبيت. ويمكنك إيقاف إذن التثبيت من هذا المصدر بعد الانتهاء.</p>
+      </div>
+    </div>
+
+    <div class="install-trouble">
+      <div class="install-trouble-head">
+        <h3 class="install-trouble-title">تواجه مشكلة في التثبيت؟</h3>
+        <p class="install-trouble-sub">اختر المشكلة التي ظهرت لك لتعرف الحل المناسب.</p>
       </div>
 
-      <div class="phone">
-        <div class="phone-notch"></div>
-        <div class="phone-screen">
-          <img src="screenshots/2.jpeg" alt="قائمة المانهوا والمانغا المحدثة - تطبيق هيكاري مانجا">
-        </div>
+      <div class="install-tabs" role="tablist" aria-label="مشاكل التثبيت الشائعة" id="installTabs">
+        <button type="button" class="install-tab is-active" role="tab" aria-selected="true" aria-controls="installSolution" data-issue="permission">غير مسموح بتثبيت التطبيق</button>
+        <button type="button" class="install-tab" role="tab" aria-selected="false" aria-controls="installSolution" data-issue="not-installed">لم يتم تثبيت التطبيق</button>
+        <button type="button" class="install-tab" role="tab" aria-selected="false" aria-controls="installSolution" data-issue="corrupted">الملف لا يفتح أو تالف</button>
+        <button type="button" class="install-tab" role="tab" aria-selected="false" aria-controls="installSolution" data-issue="incomplete">التحميل لا يكتمل</button>
+        <button type="button" class="install-tab" role="tab" aria-selected="false" aria-controls="installSolution" data-issue="security">تظهر رسالة حظر أمني</button>
+      </div>
+
+      <div class="install-solution" id="installSolution" role="tabpanel" aria-live="polite">
+        <div class="install-solution-title" id="installSolutionTitle">غير مسموح بتثبيت التطبيق</div>
+        <p class="install-solution-text" id="installSolutionText">افتح ملف APK واضغط «الإعدادات» إذا ظهرت رسالة المنع. فعّل السماح بالتثبيت من هذا المصدر للتطبيق المستخدم، ثم ارجع وأعد المحاولة. ألغِ الإذن بعد التثبيت.</p>
       </div>
     </div>
   </div>
@@ -559,35 +1114,117 @@
       <p class="section-sub">دليلك الكامل لتحميل واستخدام أفضل تطبيق مانجا ومانهوا مترجمة</p>
     </div>
 
-    <div class="feature-grid" style="grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));">
-      <div class="feature-card" style="background: var(--surface);">
-        <h3 class="feature-title" style="font-size: 18px; margin-bottom: 12px; color: var(--blue-bright);">كيف يمكنني تحميل تطبيق Hikari Manga APK؟</h3>
-        <div class="feature-desc" style="font-size: 14px; line-height: 1.7;"> يمكنك تنزيل أحدث إصدار مجاني من تطبيق <strong>Hikari Manga APK</strong> مباشرة عبر الضغط على زر "تحميل التطبيق" في أعلى الصفحة وتثبيته فوراً على هاتفك الاندرويد.</div>
+    <div class="faq-list" id="faq-list">
+      <div class="faq-item">
+        <h3 class="faq-heading">
+          <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-panel-1">
+            <span>كيف يمكنني تحميل تطبيق Hikari Manga APK؟</span>
+            <span class="faq-chevron" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </span>
+          </button>
+        </h3>
+        <div class="faq-panel" id="faq-panel-1" role="region" aria-hidden="true">
+          <div class="faq-panel-inner">
+            <div class="faq-answer">يمكنك تنزيل أحدث إصدار مجاني من تطبيق <strong>Hikari Manga APK</strong> مباشرة عبر الضغط على زر "تحميل تطبيق" في أعلى الصفحة وتثبيته فوراً على هاتفك الأندرويد.</div>
+          </div>
+        </div>
       </div>
 
-      <div class="feature-card" style="background: var(--surface);">
-        <h3 class="feature-title" style="font-size: 18px; margin-bottom: 12px; color: var(--blue-bright);">هل يتيح تطبيق هيكاري مانجا قراءة المانغا بدون إنترنت؟</h3>
-        <div class="feature-desc" style="font-size: 14px; line-height: 1.7;">نعم! يتيح لك تطبيق <strong>Hikari Manga</strong> تحميل الفصول المفضلة مسبقاً بقراءتها في أي وقت وأي مكان بدون الحاجة لاتصال بالإنترنت.</div>
+      <div class="faq-item">
+        <h3 class="faq-heading">
+          <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-panel-2">
+            <span>هل يتيح تطبيق هيكاري مانجا قراءة المانغا بدون إنترنت؟</span>
+            <span class="faq-chevron" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </span>
+          </button>
+        </h3>
+        <div class="faq-panel" id="faq-panel-2" role="region" aria-hidden="true">
+          <div class="faq-panel-inner">
+            <div class="faq-answer">نعم! يتيح لك تطبيق <strong>Hikari Manga</strong> تحميل الفصول المفضلة مسبقاً لقراءتها في أي وقت دون اتصال بالإنترنت، مع خيار <strong>دمج الترجمة التلقائية</strong> داخل صفحات الفصول الإنجليزية أثناء التحميل.</div>
+          </div>
+        </div>
       </div>
 
-      <div class="feature-card" style="background: var(--surface);">
-        <h3 class="feature-title" style="font-size: 18px; margin-bottom: 12px; color: var(--blue-bright);">ما الفرق بين المصادر العربية والانجليزية؟</h3>
-        <div class="feature-desc" style="font-size: 14px; line-height: 1.7;">يوفر تطبيق هيكاري مانغا مصدرين اساسيان للمحتوى وهي المصادر العربية والمصادر الانجليزية وهذه المصادر عبارة عن مصادر خارجية مقسمة على شكل سيرفرات </div>
+      <div class="faq-item">
+        <h3 class="faq-heading">
+          <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-panel-3">
+            <span>كيف تعمل الترجمة التلقائية للفصول الإنجليزية؟</span>
+            <span class="faq-chevron" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </span>
+          </button>
+        </h3>
+        <div class="faq-panel" id="faq-panel-3" role="region" aria-hidden="true">
+          <div class="faq-panel-inner">
+            <div class="faq-answer">عند فتح أي فصل إنجليزي يمكنك تشغيل الترجمة بوضع <strong>تلقائي</strong> أثناء التمرير أو <strong>يدوي</strong> بزر "بدأ الترجمة"، مع اختيار محرك التعرف على النصوص (<strong>ML Kit</strong> أو <strong>PaddleOCR</strong>) وتخصيص خط ولون الترجمة.</div>
+          </div>
+        </div>
       </div>
 
-      <div class="feature-card" style="background: var(--surface);">
-        <h3 class="feature-title" style="font-size: 18px; margin-bottom: 12px; color: var(--blue-bright);">هل التطبيق مجاني بالكامل؟</h3>
-        <div class="feature-desc" style="font-size: 14px; line-height: 1.7;">نعم! تطبيق Hikari Manga مجاني تماماً ويمكن تحميله واستخدامه بدون أي تكاليف.</div>
+      <div class="faq-item">
+        <h3 class="faq-heading">
+          <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-panel-4">
+            <span>ما الفرق بين المصادر العربية والإنجليزية؟</span>
+            <span class="faq-chevron" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </span>
+          </button>
+        </h3>
+        <div class="faq-panel" id="faq-panel-4" role="region" aria-hidden="true">
+          <div class="faq-panel-inner">
+            <div class="faq-answer">يضم التطبيق حالياً العديد من المصادر <strong>العربية</strong> و<strong>الإنجليزية</strong> للمانغا ,المانهوا والروايات على شكل سيرفرات منفصلة، مع إمكانية البحث المتعدد والتبديل السريع بينها في أي وقت.</div>
+          </div>
+        </div>
       </div>
 
-      <div class="feature-card" style="background: var(--surface);">
-        <h3 class="feature-title" style="font-size: 18px; margin-bottom: 12px; color: var(--blue-bright);">كيف يمكنني قراءة الفصول الانجليزية؟</h3>
-        <div class="feature-desc" style="font-size: 14px; line-height: 1.7;">تطبيق هيكاري مانغا يقدم ترجمة تلقائية قابلة لتحكم فيها, تقوم بترجمة صفحات الفصول بشكل تلقائي!</div>
+      <div class="faq-item">
+        <h3 class="faq-heading">
+          <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-panel-5">
+            <span>أين تُحفظ مكتبتي وهل أحتاج إلى إنشاء حساب؟</span>
+            <span class="faq-chevron" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </span>
+          </button>
+        </h3>
+        <div class="faq-panel" id="faq-panel-5" role="region" aria-hidden="true">
+          <div class="faq-panel-inner">
+            <div class="faq-answer">لا تحتاج إلى إنشاء حساب؛ تُحفظ مكتبتك ومفضلتك وتقدم قراءتك وقوائمك المخصصة <strong>محلياً على جهازك</strong>. ويمكنك تفعيل <strong>النسخ الاحتياطي التلقائي أو اليدوي</strong> لحماية بياناتك واستعادتها بسهولة عند تغيير الجهاز.</div>
+          </div>
+        </div>
       </div>
 
-      <div class="feature-card" style="background: var(--surface);">
-        <h3 class="feature-title" style="font-size: 18px; margin-bottom: 12px; color: var(--blue-bright);">هل يمكنني حفظ اعمالي المفضلة داخل التطبيق؟</h3>
-        <div class="feature-desc" style="font-size: 14px; line-height: 1.7;">نعم بالتأكيد يمكنك ذلك , عبر تسجيل الدخول في هيكاري مانغا يمكنك ان تحفظ اعمالك المفضلة في مكتبتك الخاصة داخل التطبيق</div>
+      <div class="faq-item">
+        <h3 class="faq-heading">
+          <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-panel-6">
+            <span>ما أوضاع القراءة المتوفرة في القارئ؟</span>
+            <span class="faq-chevron" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </span>
+          </button>
+        </h3>
+        <div class="faq-panel" id="faq-panel-6" role="region" aria-hidden="true">
+          <div class="faq-panel-inner">
+            <div class="faq-answer">يدعم القارئ <strong>الوضع العمودي</strong> للويب تون والتمرير المستمر، و<strong>الوضع الأفقي من اليمين لليسار</strong> للمانغا اليابانية، و<strong>الأفقي من اليسار لليمين</strong> للكوميكس الغربية، مع حفظ موضع القراءة تلقائياً.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <h3 class="faq-heading">
+          <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-panel-7">
+            <span>هل التطبيق مجاني بالكامل وما أجهزة الأندرويد المدعومة؟</span>
+            <span class="faq-chevron" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </span>
+          </button>
+        </h3>
+        <div class="faq-panel" id="faq-panel-7" role="region" aria-hidden="true">
+          <div class="faq-panel-inner">
+            <div class="faq-answer">نعم! تطبيق <strong>Hikari Manga</strong> مجاني تماماً ويعمل على هواتف الأندرويد بإصدار <strong>Android 7.0</strong> أو أحدث.</div>
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -643,7 +1280,7 @@
 <script>
   (function () {
     'use strict';
-    var apkUrl = 'https://github.com/jamal7nainia/HikariManga-Releases/releases/download/hikarimanga-v1.4.8/HikariManga-v1.4.8.apk';
+    var apkUrl = 'https://github.com/jamal7nainia/HikariManga-Releases/releases/download/hikarimanga-v1.4.9/HikariManga-v1.4.9.apk';
     var smartLinkUrl = 'https://ardance.org/4/8380bbdefd7a0bd80c774a6c67cc5680';
     var isSmartLinkActive = false;
     var btn = document.getElementById('download-btn');
@@ -685,6 +1322,152 @@
       }, 1500);
 
     });
+  })();
+</script>
+<script>
+  (function () {
+    'use strict';
+
+    // إيقاف حركة صفوف الهيرو تلقائياً عند التمرير لأسفل الصفحة لتخفيف استهلاك GPU
+    var hero = document.querySelector('.hero');
+    var heroRows = document.querySelector('.hero-rows');
+    if (hero && heroRows && 'IntersectionObserver' in window) {
+      var heroObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          heroRows.classList.toggle('is-offscreen', !entry.isIntersecting);
+        });
+      }, { rootMargin: '80px 0px' });
+      heroObserver.observe(hero);
+    }
+
+    // قائمة الأسئلة الشائعة المنسدلة (Accordion)
+    var faqItems = document.querySelectorAll('#faq-list .faq-item');
+    faqItems.forEach(function (item) {
+      var btn = item.querySelector('.faq-trigger');
+      var panel = item.querySelector('.faq-panel');
+      if (!btn || !panel) return;
+
+      btn.addEventListener('click', function () {
+        var willOpen = !item.classList.contains('is-open');
+
+        faqItems.forEach(function (other) {
+          if (other === item) return;
+          other.classList.remove('is-open');
+          var otherBtn = other.querySelector('.faq-trigger');
+          var otherPanel = other.querySelector('.faq-panel');
+          if (otherBtn) otherBtn.setAttribute('aria-expanded', 'false');
+          if (otherPanel) otherPanel.setAttribute('aria-hidden', 'true');
+        });
+
+        item.classList.toggle('is-open', willOpen);
+        btn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+        panel.setAttribute('aria-hidden', willOpen ? 'false' : 'true');
+      });
+    });
+
+    // أزرار التمرير الأفقي لقسم لقطات الشاشة (RTL-aware)
+    var screensTrack = document.getElementById('screensTrack');
+    var prevBtn = document.getElementById('screensPrevBtn');
+    var nextBtn = document.getElementById('screensNextBtn');
+    if (screensTrack && prevBtn && nextBtn) {
+      function updateScreenNav() {
+        var canScroll = screensTrack.scrollWidth > screensTrack.clientWidth + 4;
+        screensTrack.classList.toggle('is-scrollable', canScroll);
+        prevBtn.classList.toggle('is-hidden', !canScroll);
+        nextBtn.classList.toggle('is-hidden', !canScroll);
+      }
+      var scrollStep = 260;
+      prevBtn.addEventListener('click', function () {
+        screensTrack.scrollBy({ left: scrollStep, behavior: 'smooth' });
+      });
+      nextBtn.addEventListener('click', function () {
+        screensTrack.scrollBy({ left: -scrollStep, behavior: 'smooth' });
+      });
+      window.addEventListener('resize', updateScreenNav);
+      updateScreenNav();
+      if (document.readyState !== 'complete') {
+        window.addEventListener('load', updateScreenNav);
+      }
+    }
+
+    // تبويبات حلول مشاكل التثبيت التفاعلية
+    var installTabs = document.querySelectorAll('#installTabs .install-tab');
+    var installSolution = document.getElementById('installSolution');
+    var installTitle = document.getElementById('installSolutionTitle');
+    var installText = document.getElementById('installSolutionText');
+    if (installTabs.length && installSolution && installTitle && installText) {
+      var installIssues = {
+        'permission': {
+          title: 'غير مسموح بتثبيت التطبيق',
+          text: 'افتح ملف APK واضغط «الإعدادات» إذا ظهرت رسالة المنع. فعّل السماح بالتثبيت من هذا المصدر للتطبيق المستخدم، ثم ارجع وأعد المحاولة. ألغِ الإذن بعد التثبيت.'
+        },
+        'not-installed': {
+          title: 'لم يتم تثبيت التطبيق',
+          text: 'تأكد من توفر مساحة تخزين كافية على هاتفك، ومن توافق إصدار أندرويد (7.0 أو أحدث). إذا استمرت المشكلة، أعد تنزيل ملف APK وجرّب التثبيت مجدداً.'
+        },
+        'corrupted': {
+          title: 'الملف لا يفتح أو تالف',
+          text: 'يحدث ذلك عادةً بسبب عدم اكتمال التنزيل أو تلف الملف المؤقت. احذف الملف الحالي ثم أعد تحميله من متصفح Chrome وافتحه من مدير الملفات.'
+        },
+        'incomplete': {
+          title: 'التحميل لا يكتمل',
+          text: 'تحقق من استقرار اتصال الإنترنت أو جرّب التبديل بين الواي فاي وبيانات الهاتف، وتأكد من عدم وجود تطبيق مانع أو موفّر بيانات يوقف التنزيل.'
+        },
+        'security': {
+          title: 'تظهر رسالة حظر أمني',
+          text: 'قد يعرض نظام Google Play Protect تنبيهاً عاماً لأي تطبيق يُثبّت من خارج المتجر. اضغط «مزيد من التفاصيل» ثم «التثبيت على أي حال» لإكمال التثبيت.'
+        }
+      };
+      var switchTimer = null;
+      installTabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          var key = tab.getAttribute('data-issue');
+          var data = installIssues[key];
+          if (!data || tab.classList.contains('is-active')) return;
+
+          installTabs.forEach(function (t) {
+            var active = t === tab;
+            t.classList.toggle('is-active', active);
+            t.setAttribute('aria-selected', active ? 'true' : 'false');
+          });
+
+          clearTimeout(switchTimer);
+          installSolution.classList.add('is-switching');
+          switchTimer = setTimeout(function () {
+            installTitle.textContent = data.title;
+            installText.textContent = data.text;
+            installSolution.classList.remove('is-switching');
+          }, 140);
+        });
+      });
+    }
+
+    // زر البريد الإلكتروني: mailto على الهواتف، والانبثاق مع النسخ على الحواسيب
+    var emailBtn = document.getElementById('footerEmailBtn');
+    if (emailBtn) {
+      var emailAddr = emailBtn.getAttribute('data-email') || 'jamalnainia2007@gmail.com';
+      function isMobileDevice() {
+        var uaMobile = /Android|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini|Mobile/i.test(navigator.userAgent || '');
+        var coarseSmall = window.matchMedia && window.matchMedia('(pointer: coarse)').matches && window.innerWidth <= 900;
+        return uaMobile || coarseSmall;
+      }
+      if (isMobileDevice()) {
+        emailBtn.setAttribute('title', 'إرسال بريد إلكتروني');
+        emailBtn.setAttribute('aria-label', 'إرسال بريد إلكتروني إلى ' + emailAddr);
+      }
+      function handleMobileMailto(e) {
+        if (!isMobileDevice()) return;
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        window.location.href = 'mailto:' + emailAddr;
+      }
+      emailBtn.addEventListener('click', handleMobileMailto, true);
+      emailBtn.addEventListener('keydown', function (e) {
+        if ((e.key === 'Enter' || e.key === ' ') && isMobileDevice()) {
+          handleMobileMailto(e);
+        }
+      }, true);
+    }
   })();
 </script>
 <script>
